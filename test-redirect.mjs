@@ -27,3 +27,10 @@ test("refresh is only a no-JavaScript fallback, so it cannot race the full URL",
   assert.match(html, /<noscript><meta http-equiv="refresh"[^>]+><\/noscript>/);
   assert.equal((html.match(/http-equiv="refresh"/g) || []).length, 1);
 });
+
+test("sitebuilder forwards to the Penpot service", () => {
+  const sitebuilder = readFileSync(new URL("./sitebuilder/index.html", import.meta.url), "utf8");
+  const destination = origin + ":10000/";
+  assert.ok(sitebuilder.includes(`content="0; url=${destination}"`));
+  assert.ok(sitebuilder.includes(`href="${destination}"`));
+});

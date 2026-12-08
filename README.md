@@ -14,6 +14,8 @@ Use this as a memorable front door. The app should continue generating account
 verification/recovery links directly on its own hostname, so those links do not
 pass through GitHub Pages. The page has no analytics or external assets.
 
+`/sitebuilder/` opens the Evolving Reiki Penpot sign-in on its own HTTPS port.
+
 ## Check a change
 
 Run `node --test test-redirect.mjs` (Node 22 or newer). Keep both HTML files
